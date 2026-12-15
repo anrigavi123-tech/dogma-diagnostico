@@ -106,6 +106,9 @@
     }
     select:hover, input:hover, textarea:hover { border-color: var(--tomato); }
     textarea { resize: vertical; }
+    .money-input { position: relative; display: block; }
+    .money-input input { padding-inline-end: 4.5rem; }
+    .money-unit { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .78rem; font-weight: 700; pointer-events: none; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     .followup { padding: .68rem .8rem; border-left: 3px solid #e753a9; background: #fff2fa; border-radius: 0 .65rem .65rem 0; animation: section-in .2s var(--ease) both; }
     .period { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: .72rem; align-items: center; border-top: 1px solid var(--line); padding: .85rem 0; }
@@ -153,25 +156,34 @@
       <div class="track" id="barra" role="progressbar" aria-label="Avance del formulario" aria-valuemin="0" aria-valuenow="0"><span id="avance"></span></div>
     </div>
     <section class="step" id="venta" data-step="Oferta"><h2 tabindex="-1">Qué compran los tutores</h2></section>
-    <section class="step" id="atraccion" data-step="Atracción" hidden><h2 tabindex="-1">Cuántos tutores atraen</h2><p class="help">Usen cuentas alcanzadas en noviembre de 2026 según Instagram Insights. Reporten cada perfil por separado.</p></section>
-    <section class="step" id="embudo" data-step="Embudo" hidden><h2 tabindex="-1">Cuántos avanzaron al pago</h2><p class="help">Partan de las personas nuevas que dejaron sus datos o iniciaron conversación en noviembre de 2026. Para los pasos siguientes, cuenten cuántas de esas mismas personas avanzaron hasta el 13 de diciembre.</p></section>
-    <section class="step" id="cifras" data-step="Ventas" hidden><h2 tabindex="-1">¿Cuánto vendieron?</h2><p class="help">Los cuatro cortes cierran el 30 de noviembre de 2026. Usen la fecha de la factura para lo facturado y la fecha del pago para lo cobrado. Reporten en COP o indiquen la moneda al final. También pueden pegar un reporte con los cuatro cortes.</p><div id="periodos"></div></section>
+    <section class="step" id="atraccion" data-step="Atracción" hidden><h2 tabindex="-1">Cuántos tutores atraen</h2><p class="help">Usen cuentas alcanzadas en noviembre de 2026 según Instagram Insights, una cifra por perfil. Escriban 0 si el dato es cero y dejen el campo vacío si no lo tienen.</p></section>
+    <section class="step" id="embudo" data-step="Embudo" hidden><h2 tabindex="-1">Cuántos avanzaron al pago</h2><p class="help">Cuenten las personas nuevas que dejaron sus datos o iniciaron conversación en noviembre. En los pasos siguientes, indiquen cuántas de esas mismas personas avanzaron hasta el 13 de diciembre. Si un paso no aplica, pueden anotarlo al final.</p></section>
+    <section class="step" id="cifras" data-step="Ventas" hidden>
+      <h2 tabindex="-1">¿Cuánto vendieron?</h2>
+      <p class="help" id="ayuda-cifras">Escriban los montos en millones de pesos colombianos. Por ejemplo, <strong>12,5</strong> equivale a <strong>COP 12.500.000</strong> y <strong>0,8</strong> a <strong>COP 800.000</strong>.</p>
+      <p class="help">Los cuatro cortes cierran el 30 de noviembre de 2026. Usen la fecha de la factura para lo facturado y la fecha del pago para lo cobrado. Si sus reportes están en otra moneda, pueden pegar las cifras con la moneda al final.</p>
+      <div id="periodos"></div>
+    </section>
     <section class="step" id="seguimiento" data-step="Masterclass" hidden><h2 tabindex="-1">Seguimiento y masterclass</h2></section>
     <section class="step" id="metas" data-step="Metas 2027" hidden>
       <h2 tabindex="-1">Qué quieren lograr en 2027</h2>
       <div class="goal">
         <label for="meta-2027">¿Cuánto esperan facturar entre enero y diciembre de 2027? <small>(opcional)</small></label>
-        <input type="number" id="meta-2027" inputmode="decimal" min="0" step="any" aria-describedby="ayuda-meta">
-        <small id="ayuda-meta">Anoten la meta total en COP. Si todavía la están definiendo, pueden dejar el campo vacío.</small>
+        <input id="meta-2027" aria-describedby="ayuda-meta">
+        <small id="ayuda-meta">Escriban la meta en millones de COP. Por ejemplo, 120 equivale a COP 120.000.000.</small>
       </div>
       <details>
         <summary>Agregar la meta por marca</summary>
         <p class="help">Si ya proyectan la facturación por marca, compartan las metas sin duplicar ventas.</p>
         <div class="grid">
-          <label for="meta-dogma">Dogma Pets<input type="number" id="meta-dogma" inputmode="decimal" min="0" step="any"></label>
-          <label for="meta-juliana">De La Sierra Vet<input type="number" id="meta-juliana" inputmode="decimal" min="0" step="any"></label>
+          <label for="meta-dogma">Dogma Pets<input id="meta-dogma" aria-describedby="ayuda-meta"></label>
+          <label for="meta-juliana">De La Sierra Vet<input id="meta-juliana" aria-describedby="ayuda-meta"></label>
         </div>
       </details>
+    </section>
+    <section class="step" id="equipo" data-step="Equipo e IA" hidden>
+      <h2 tabindex="-1">Equipo actual y proyección para 2027</h2>
+      <p class="help">Cuenten a los empleados directos de las dos marcas sin duplicar personas. Si todavía están definiendo alguna cifra, pueden dejarla vacía.</p>
     </section>
     <section class="step" data-step="Reportes" hidden>
       <h2 tabindex="-1">Reportes y cifras adicionales</h2>
@@ -201,6 +213,7 @@
   const choices = 'ABCD';
   const questions = [];
   const periods = [];
+  const numberFormat = new Intl.NumberFormat('es-CO', { useGrouping: 'always' });
 
   function addQuestion(section, id, label, options, settings = {}) {
     const question = document.createElement('div');
@@ -214,64 +227,96 @@
     select.add(new Option('Elijan una opción', ''));
     options.forEach((option, index) => select.add(new Option(`${choices[index]}. ${option}`, choices[index])));
     select.add(new Option('Sin dato', 'SD'));
-    if (settings.allowNA) select.add(new Option('No aplica', 'NA'));
     question.append(caption, select);
 
     const followup = document.createElement('label');
     followup.className = 'question followup';
     const field = document.createElement('input');
-    const numeric = Boolean(settings.ranges);
-    field.type = numeric ? 'number' : 'text';
-    if (numeric) {
-      field.min = '0';
-      field.step = '1';
-      field.inputMode = 'numeric';
-    } else field.maxLength = 350;
+    field.type = 'text';
+    field.maxLength = 350;
     field.id = `${id}-detalle`;
-    followup.append(settings.followup || 'Cantidad exacta, si la tienen', field);
+    followup.append(settings.followup, field);
     const syncFollowup = () => {
-      const index = select.value ? choices.indexOf(select.value) : -1;
-      const required = select.value === 'D';
-      followup.hidden = index < 0 || (!numeric && !required && !settings.detailForAll);
+      const hasChoice = select.value !== '' && select.value !== 'SD';
+      const other = select.value === 'D';
+      followup.hidden = !hasChoice || (!other && !settings.detailForAll);
       field.disabled = followup.hidden;
-      field.required = required && !followup.hidden;
-      if (numeric && index >= 0) {
-        const [min, max] = settings.ranges[index];
-        field.min = String(min);
-        field.max = max === undefined ? '' : String(max);
-      }
-      if (numeric) followup.firstChild.textContent = required ? 'Cantidad exacta o estimada (indíquenlo al final)' : 'Cantidad exacta, si la tienen';
+      field.required = other && settings.requireDetailForD !== false && !followup.hidden;
     };
     select.addEventListener('change', syncFollowup);
     syncFollowup();
     question.append(followup);
-    if (settings.help) {
+    byId(section).append(question);
+    questions.push({ label, answer: () => {
+      const detail = field.disabled ? '' : field.value.trim();
+      return select.selectedOptions[0].text + (detail ? ` | ${detail}` : '');
+    } });
+  }
+
+  function addCount(section, id, label, example, note) {
+    const question = document.createElement('div');
+    question.className = 'question';
+    const caption = document.createElement('label');
+    caption.htmlFor = id;
+    caption.textContent = label;
+    const field = document.createElement('input');
+    field.id = id;
+    field.type = 'text';
+    field.inputMode = 'numeric';
+    field.pattern = '[0-9]{1,15}';
+    field.title = 'Escriban un número entero sin puntos ni comas.';
+    field.placeholder = `Ej. ${example}`;
+    question.append(caption, field);
+    if (note) {
       const help = document.createElement('small');
-      help.textContent = settings.help;
+      help.id = `${id}-ayuda`;
+      help.textContent = note;
+      field.setAttribute('aria-describedby', help.id);
       question.append(help);
     }
     byId(section).append(question);
-    questions.push({ label, select, field });
+    questions.push({ label, answer: () => field.value === '' ? 'Sin dato' : numberFormat.format(Number(field.value)) });
+  }
+
+  function formatMoneyField(field, example, acceptsNegative = false) {
+    field.type = 'text';
+    field.inputMode = 'decimal';
+    field.pattern = `${acceptsNegative ? '-?' : ''}[0-9]{1,9}([.,][0-9]{1,6})?`;
+    field.title = 'Escriban los millones sin separadores de miles. Ejemplo: 12,5';
+    field.placeholder = `Ej. ${example}`;
+    const unit = document.createElement('span');
+    unit.className = 'money-unit';
+    unit.setAttribute('aria-hidden', 'true');
+    unit.textContent = 'M COP';
+    const wrapper = document.createElement('span');
+    wrapper.className = 'money-input';
+    field.before(wrapper);
+    wrapper.append(field, unit);
+  }
+
+  function amountInPesos(field) {
+    return field.value === '' ? null : Math.round(Number(field.value.replace(',', '.')) * 1_000_000);
+  }
+
+  function formatAmount(field) {
+    const pesos = amountInPesos(field);
+    return pesos === null ? 'Sin dato' : `COP ${numberFormat.format(pesos)}`;
   }
 
   addQuestion('venta', 'oferta', '¿Qué oferta facturó más en noviembre?', ['Consulta virtual', 'Domicilio o procedimientos', 'Dogma Club', 'Otra, empate o sin identificar'], {followup: '¿Cuál es el caso?'});
   addQuestion('venta', 'ruta', '¿Cómo suele comprar un tutor?', ['Entra al pago en línea por su cuenta', 'Conversa con el equipo y recibe el enlace', 'Usa las dos rutas', 'Otro medio o ruta por definir'], {followup: '¿Cómo compra hoy?'});
   addQuestion('venta', 'origen', '¿De dónde llegaron más compradores nuevos?', ['Instagram de Juliana', 'Instagram de Dogma', 'Web directa o referidos', 'Colaboraciones, pauta, otro canal o sin atribución'], {followup: 'Indiquen fuente y número de compradores, si lo tienen', detailForAll: true});
 
-  const reach = {ranges: [[0, 10000], [10001, 50000], [50001, 150000], [150001]]};
-  const reachLabels = ['0–10.000', '10.001–50.000', '50.001–150.000', 'Más de 150.000'];
-  addQuestion('atraccion', 'alcance-juliana', 'Cuentas alcanzadas por De La Sierra Vet', reachLabels, reach);
-  addQuestion('atraccion', 'alcance-dogma', 'Cuentas alcanzadas por Dogma Pets', reachLabels, reach);
+  addCount('atraccion', 'alcance-juliana', 'Cuentas alcanzadas por De La Sierra Vet', '15000');
+  addCount('atraccion', 'alcance-dogma', 'Cuentas alcanzadas por Dogma Pets', '5000');
 
-  addQuestion('embudo', 'leads', 'Tutores nuevos identificados en noviembre', ['0–25', '26–100', '101–300', 'Más de 300'], {ranges: [[0,25],[26,100],[101,300],[301]]});
-  const stages = [[0, 5], [6, 10], [11, 25], [26]];
-  const stageLabels = ['0–5', '6–10', '11–25', 'Más de 25'];
-  addQuestion('embudo', 'conversaciones', 'Tutores que iniciaron una conversación que requería respuesta', stageLabels, {ranges: stages, allowNA: true});
-  addQuestion('embudo', 'asistidos', 'Tutores respondidos por WhatsApp o DM', stageLabels, {ranges: stages, allowNA: true});
-  addQuestion('embudo', 'invitacion', 'Tutores que recibieron una invitación a pagar', stageLabels, {ranges: stages, allowNA: true});
-  addQuestion('embudo', 'checkout', 'Tutores que abrieron el checkout', stageLabels, {ranges: stages, allowNA: true, help: 'Usen aperturas registradas por la pasarela o la analítica.'});
-  addQuestion('embudo', 'pago', 'Tutores con un primer pago confirmado en cualquier medio', stageLabels, {ranges: stages});
-  addQuestion('embudo', 'pago-checkout', 'Tutores que pagaron después de abrir ese checkout', stageLabels, {ranges: stages, allowNA: true});
+  addCount('embudo', 'leads', 'Tutores nuevos identificados en noviembre', '100');
+  addCount('embudo', 'conversaciones', 'Tutores que iniciaron una conversación que requería respuesta', '60');
+  addCount('embudo', 'asistidos', 'Tutores respondidos por WhatsApp o DM', '50');
+  addCount('embudo', 'invitacion', 'Tutores que recibieron una invitación a pagar', '35');
+  addCount('embudo', 'checkout', 'Tutores que abrieron el checkout', '30', 'Usen aperturas registradas por la pasarela o la analítica.');
+  addCount('embudo', 'pago', 'Tutores con un primer pago confirmado en cualquier medio', '12');
+  addCount('embudo', 'pago-checkout', 'Tutores que pagaron después de abrir ese checkout', '9');
 
   [
     '2026 acumulado · enero a noviembre',
@@ -290,11 +335,10 @@
     const fields = ['Facturado', 'Cobrado'].map((title) => {
       const label = document.createElement('label');
       const field = document.createElement('input');
-      field.type = 'number';
-      field.step = 'any';
-      field.inputMode = 'decimal';
-      field.setAttribute('aria-label', `${title}, ${period}`);
+      field.setAttribute('aria-label', `${title} en millones de COP, ${period}`);
+      field.setAttribute('aria-describedby', 'ayuda-cifras');
       label.append(title, field);
+      formatMoneyField(field, title === 'Facturado' ? '12,5' : '0,8', true);
       group.append(label);
       return field;
     });
@@ -302,12 +346,22 @@
     periods.push({ period, fields });
   });
 
-  addQuestion('seguimiento', 'tiempo', '¿Cuánto tarda la primera respuesta comercial habitualmente?', ['Hasta 5 minutos', 'Más de 5 y hasta 30 minutos', 'Más de 30 minutos y hasta 2 horas', 'Más de 2 horas'], {allowNA: true, followup: '¿Cuánto tardan aproximadamente?'});
+  addCount('seguimiento', 'tiempo', '¿Cuántos minutos tarda habitualmente la primera respuesta comercial?', '15', 'Si tarda 2 horas, escriban 120. Si la venta es directa, dejen este campo vacío.');
   addQuestion('seguimiento', 'pendientes', 'Cuando el pago queda pendiente, ¿cómo hacen el seguimiento?', ['Hay responsable, fecha y registro', 'Hay responsable y se coordinan por chat', 'Depende de quién atiende y cuándo lo recuerda', 'Funciona de otra manera o está por definir'], {followup: '¿Qué ocurre hoy?'});
   addQuestion('seguimiento', 'masterclass', '¿Qué quieren que haga el tutor al terminar la masterclass?', ['Comprar una formación', 'Entrar a Dogma Club', 'Comprar o reservar atención', 'Lista de espera, otra acción o por definir'], {detailForAll: true, followup: 'Indiquen la acción si marcaron D. Agreguen precio y meta si ya los tienen.'});
 
   addQuestion('metas', 'proyeccion-dogma', '¿Qué esperan que impulse más las ventas de Dogma Pets en 2027?', ['Dogma Club', 'Consultas y servicios veterinarios', 'Productos nuevos o alianzas', 'Otra prioridad o por definir'], {followup: '¿Cuál es la prioridad?'});
   addQuestion('metas', 'proyeccion-juliana', '¿Qué papel quieren que tenga De La Sierra Vet en 2027?', ['Atraer tutores a Dogma', 'Vender su propia formación o productos', 'Hacer ambas cosas', 'Otro papel o por definir'], {followup: '¿Qué papel tienen en mente?'});
+
+  addCount('equipo', 'empleados-actuales', '¿Cuántos empleados tienen hoy?', '3');
+  addCount('equipo', 'empleados-2027', '¿Cuántos empleados esperan tener al cierre de 2027?', '5');
+  addCount('equipo', 'empleados-ideal', '¿Cuántos empleados quisieran tener en su equipo ideal?', '6');
+  addQuestion('equipo', 'equipo-modelo', '¿Cómo quieren operar con agentes de IA en 2027?', [
+    'Mantener un equipo humano con IA como apoyo puntual',
+    'Combinar un equipo humano y agentes de IA',
+    'Mantener un equipo pequeño y delegar la mayoría de las tareas a agentes de IA',
+    'Delegar toda la operación comercial a agentes de IA',
+  ], {detailForAll: true, requireDetailForD: false, followup: 'Si ya lo tienen claro, ¿qué tareas delegarían? Por ejemplo, responder mensajes, agendar o hacer seguimiento.'});
 
   const form = byId('diagnostico');
   const steps = Array.from(form.querySelectorAll('[data-step]'));
@@ -318,6 +372,7 @@
     ['Dogma Pets', 'meta-dogma'],
     ['De La Sierra Vet', 'meta-juliana'],
   ];
+  targetFields.forEach(([, id], index) => formatMoneyField(byId(id), ['120', '90', '30'][index]));
   let currentStep = 0;
   let previousSubmission = null;
 
@@ -342,13 +397,10 @@
   }
 
   function showSummary() {
-    const answers = questions.map(({label, select, field}) => {
-      const detail = field.disabled ? '' : field.value.trim();
-      return `${label}\n${select.selectedOptions[0].text}${detail ? ` | ${detail}` : ''}`;
-    });
+    const answers = questions.map(({label, answer}) => `${label}\n${answer()}`);
     const amounts = periods.map(({period, fields: [billed, paid]}) =>
-      `${period} | Facturado: ${billed.value || 'Sin dato'} | Cobrado: ${paid.value || 'Sin dato'}`);
-    const targets = targetFields.map(([label, id]) => `${label}: ${byId(id).value || 'Sin dato'}`);
+      `${period} | Facturado: ${formatAmount(billed)} | Cobrado: ${formatAmount(paid)}`);
+    const targets = targetFields.map(([label, id]) => `${label}: ${formatAmount(byId(id))}`);
     const evidence = byId('evidencia').value.trim();
     byId('texto-resumen').textContent = [
       'Dogma Pets y De La Sierra Vet',
@@ -398,7 +450,7 @@
     const numericFields = [...periods.flatMap(({fields}) => fields), ...targetFields.map(([, id]) => byId(id))];
     const data = JSON.stringify({
       resumen: byId('texto-resumen').textContent,
-      cifras: numericFields.map((field) => field.value === '' ? null : Number(field.value)),
+      cifras: numericFields.map(amountInPesos),
     });
     if (previousSubmission?.data !== data) {
       previousSubmission = {data, id: crypto.randomUUID()};
