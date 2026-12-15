@@ -147,8 +147,7 @@
   </header>
   <p class="help intro-note">Con los reportes a mano, calculen unos 10–15 minutos. Si usan un estimado, indíquenlo al final. Cuenten una sola vez a la misma persona y compartan cifras agregadas.</p>
   <noscript><p>Activen JavaScript para completar el formulario y descargar sus respuestas.</p></noscript>
-  <p class="help intro-note" role="status"><strong>Versión de revisión.</strong> El envío en línea se habilitará cuando esté conectado el registro de respuestas.</p>
-  <form id="diagnostico" novalidate>
+  <form id="diagnostico" data-collector="https://script.google.com/macros/s/AKfycbzSQ3n3MjE9at2ydY-URSl-HNr_Go7tzx8GlfKt518fw8OFlQOojDhI6ZBbCMR4Yik2Rw/exec" novalidate>
     <div class="progress">
       <div><span id="nombre-paso"></span><small id="contador-paso"></small></div>
       <div class="track" id="barra" role="progressbar" aria-label="Avance del formulario" aria-valuemin="0" aria-valuenow="0"><span id="avance"></span></div>
@@ -177,7 +176,7 @@
     <section class="step" data-step="Reportes" hidden>
       <h2 tabindex="-1">Reportes y cifras adicionales</h2>
       <label for="evidencia">Peguen los enlaces o cifras que ya tengan a mano <small>(opcional)</small></label>
-      <textarea id="evidencia" rows="4" placeholder="Insights, clics, leads y pagos por origen, pasarela, cifras por oferta, Club o uso de IA"></textarea>
+      <textarea id="evidencia" rows="4" maxlength="3000" placeholder="Insights, clics, leads y pagos por origen, pasarela, cifras por oferta, Club o uso de IA"></textarea>
       <p class="help">Si hay compras directas sin contacto previo, incluyan su reporte de checkout por separado. Indiquen si la pasarela cuenta personas o sesiones y si el recaudo ya descuenta devoluciones.</p>
     </section>
     <div class="actions">
@@ -187,11 +186,13 @@
   </form>
   <section id="resumen" hidden>
     <h2 tabindex="-1">Respuestas para Rich</h2>
-    <p>Descarguen el resumen y compártanlo con Rich por el canal que estén usando.</p>
+    <p id="instrucciones-resumen">Descarguen el resumen y compártanlo con Rich por el canal que estén usando.</p>
     <div class="actions">
       <button type="button" id="editar" class="secondary">Editar respuestas</button>
       <button type="button" id="descargar">Descargar respuestas</button>
+      <button type="button" id="enviar" hidden>Enviar a Rich</button>
     </div>
+    <p id="estado-envio" class="help" role="status" hidden></p>
     <details><summary>Ver detalle de respuestas</summary><pre id="texto-resumen"></pre></details>
   </section>
 </main>
@@ -225,7 +226,7 @@
       field.min = '0';
       field.step = '1';
       field.inputMode = 'numeric';
-    }
+    } else field.maxLength = 350;
     field.id = `${id}-detalle`;
     followup.append(settings.followup || 'Cantidad exacta, si la tienen', field);
     const syncFollowup = () => {
@@ -311,7 +312,20 @@
   const form = byId('diagnostico');
   const steps = Array.from(form.querySelectorAll('[data-step]'));
   const summary = byId('resumen');
+  const collector = form.dataset.collector;
+  const targetFields = [
+    ['Meta de facturación 2027', 'meta-2027'],
+    ['Dogma Pets', 'meta-dogma'],
+    ['De La Sierra Vet', 'meta-juliana'],
+  ];
   let currentStep = 0;
+  let previousSubmission = null;
+
+  if (collector) {
+    byId('instrucciones-resumen').textContent = 'Revisen el detalle. Al enviar, las respuestas se guardan y le llegan a Rich.';
+    byId('descargar').hidden = true;
+    byId('enviar').hidden = false;
+  }
 
   function showStep(index, moveFocus = true) {
     currentStep = index;
@@ -334,11 +348,7 @@
     });
     const amounts = periods.map(({period, fields: [billed, paid]}) =>
       `${period} | Facturado: ${billed.value || 'Sin dato'} | Cobrado: ${paid.value || 'Sin dato'}`);
-    const targets = [
-      ['Meta de facturación 2027', 'meta-2027'],
-      ['Dogma Pets', 'meta-dogma'],
-      ['De La Sierra Vet', 'meta-juliana'],
-    ].map(([label, id]) => `${label}: ${byId(id).value || 'Sin dato'}`);
+    const targets = targetFields.map(([label, id]) => `${label}: ${byId(id).value || 'Sin dato'}`);
     const evidence = byId('evidencia').value.trim();
     byId('texto-resumen').textContent = [
       'Dogma Pets y De La Sierra Vet',
@@ -349,6 +359,7 @@
     ].join('\n\n');
     form.hidden = true;
     summary.hidden = false;
+    byId('estado-envio').hidden = true;
     summary.querySelector('h2').focus();
   }
 
@@ -380,6 +391,37 @@
     link.download = 'Respuestas de diagnóstico Dogma Pets.txt';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  byId('enviar').addEventListener('click', () => {
+    if (!collector) return;
+    const numericFields = [...periods.flatMap(({fields}) => fields), ...targetFields.map(([, id]) => byId(id))];
+    const data = JSON.stringify({
+      resumen: byId('texto-resumen').textContent,
+      cifras: numericFields.map((field) => field.value === '' ? null : Number(field.value)),
+    });
+    if (previousSubmission?.data !== data) {
+      previousSubmission = {data, id: crypto.randomUUID()};
+    }
+    const submission = document.createElement('form');
+    submission.method = 'post';
+    submission.action = collector;
+    submission.target = '_blank';
+    submission.rel = 'noopener';
+    submission.hidden = true;
+    for (const [name, value] of Object.entries({identificador: previousSubmission.id, datos: data, contacto_extra: ''})) {
+      const field = document.createElement('input');
+      field.type = 'hidden';
+      field.name = name;
+      field.value = value;
+      submission.append(field);
+    }
+    document.body.append(submission);
+    submission.submit();
+    submission.remove();
+    const status = byId('estado-envio');
+    status.textContent = 'Revisen la confirmación que se abrió en otra pestaña.';
+    status.hidden = false;
   });
 </script>
 </body>
