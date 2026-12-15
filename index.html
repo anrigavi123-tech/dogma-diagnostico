@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diagnóstico comercial | Dogma Pets y De La Sierra Vet</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #fcf3eb;
+      --paper: #fffdfa;
+      --ink: #421a15;
+      --muted: #76514a;
+      --line: #ebd5ca;
+      --tomato: #b52e17;
+      --red: #ff4928;
+      --pink: #fc94dd;
+      --blue: #2158af;
+      --ease: cubic-bezier(.22,.8,.25,1);
+      color: var(--ink);
+      background: var(--cream);
+      font-family: 'Aptos', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    main { width: min(57rem, calc(100% - 2rem)); margin: clamp(1rem, 4vw, 3.5rem) auto 4rem; }
+    header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      border: 1px solid #f0cbbf;
+      border-radius: 2.2rem;
+      background: #ffe7dc;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .brandline { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 0; font-size: .9rem; font-weight: 750; }
+    .brandline span:first-child { background: #fbc9ea; color: #6f203e; }
+    .brandline span:last-child { background: #e7efff; color: #214b93; }
+    .brandline span { padding: .32rem .8rem; border-radius: 2rem; }
+    h1, h2 { font-family: 'Century Gothic', 'Aptos Display', 'Segoe UI', sans-serif; }
+    h1 { margin: .25em 0 .2em; font-size: clamp(2.9rem, 8vw, 6rem); font-weight: 750; line-height: .98; letter-spacing: -.065em; }
+    h1 em { color: #a72917; font-family: Georgia, serif; font-weight: 600; letter-spacing: -.07em; }
+    .intro { max-width: 31rem; margin: .85rem 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.14rem); }
+    .hero-mark {
+      position: absolute;
+      top: 50%;
+      right: clamp(1rem, 5vw, 3.8rem);
+      width: 10.4rem;
+      height: 10.4rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ef83cc;
+      border-radius: 39% 49% 41% 40%;
+      background: #f9a0d9;
+      color: #831e26;
+      box-shadow: .5rem .55rem 0 #ffc6ac;
+      transform: translateY(-50%) rotate(13deg);
+      animation: stamp-in .55s var(--ease) both;
+    }
+    .hero-mark::before { content: ''; position: absolute; inset: .65rem; border: 1px dashed #a14268; border-radius: inherit; }
+    .paw { position: relative; display: block; width: 5rem; height: 5rem; transform: rotate(-18deg); }
+    .paw span { position: absolute; display: block; background: currentColor; }
+    .paw span:nth-child(1) { left: .18rem; top: 1.28rem; width: .94rem; height: 1.28rem; border-radius: 60%; transform: rotate(-24deg); }
+    .paw span:nth-child(2) { left: 1.3rem; top: .3rem; width: 1rem; height: 1.36rem; border-radius: 60%; transform: rotate(-12deg); }
+    .paw span:nth-child(3) { right: 1.34rem; top: .22rem; width: 1rem; height: 1.37rem; border-radius: 60%; transform: rotate(8deg); }
+    .paw span:nth-child(4) { right: .18rem; top: 1.13rem; width: .98rem; height: 1.27rem; border-radius: 60%; transform: rotate(22deg); }
+    .paw span:nth-child(5) { left: .96rem; top: 2.17rem; width: 3.05rem; height: 2.32rem; border-radius: 65% 62% 42% 42%; }
+    .intro-note { margin: 1.15rem .32rem; }
+    .help, small { color: var(--muted); font-size: .91rem; }
+    h2 { margin: 0 0 .65rem; font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.15; letter-spacing: -.04em; }
+    p, label, select, input, textarea, button { line-height: 1.48; }
+    .step, #resumen {
+      padding: clamp(1.2rem, 4vw, 2.5rem);
+      border: 1px solid var(--line);
+      border-radius: 1.6rem;
+      background: var(--paper);
+      box-shadow: 0 .65rem 1.5rem #7c392409;
+      animation: section-in .25s var(--ease) both;
+    }
+    .step > .help { max-width: 41rem; margin: 0 0 1.25rem; }
+    .progress { margin: 0 0 .8rem; padding: 0 .32rem; }
+    .progress div:first-child { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .48rem; }
+    #nombre-paso { font-weight: 720; color: var(--ink); }
+    .track { height: .45rem; overflow: hidden; border-radius: 1rem; background: #efd9cd; }
+    .track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ae2c16, #f44b30, #db4f9f); transition: width .3s var(--ease); }
+    .question { margin-top: 1rem; }
+    label { display: block; font-weight: 670; }
+    .question small { display: block; margin-top: .3rem; }
+    select, input, textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      margin-top: .35rem;
+      padding: .56rem .75rem;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #b59488;
+      border-radius: .75rem;
+      font: inherit;
+      font-weight: 450;
+      transition: border-color .16s, background-color .16s;
+    }
+    select:hover, input:hover, textarea:hover { border-color: var(--tomato); }
+    textarea { resize: vertical; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .followup { padding: .68rem .8rem; border-left: 3px solid #e753a9; background: #fff2fa; border-radius: 0 .65rem .65rem 0; animation: section-in .2s var(--ease) both; }
+    .period { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: .72rem; align-items: center; border-top: 1px solid var(--line); padding: .85rem 0; }
+    .period:last-child { padding-bottom: 0; }
+    .period p { margin: .4rem 0; font-weight: 700; }
+    .period small { display: block; font-weight: 500; }
+    .goal { margin: 1.15rem 0; padding: 1.05rem; background: #fce7f3; border-radius: 1rem; }
+    .goal label { color: #721d47; }
+    details { margin-top: 1.2rem; }
+    summary { min-height: 2.75rem; padding: .52rem 0; cursor: pointer; color: #214b93; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+    .actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
+    button { border: 1px solid transparent; border-radius: 2rem; min-height: 2.75rem; padding: .62rem 1.15rem; background: var(--tomato); color: #fff; font: inherit; font-weight: 730; cursor: pointer; transition: background-color .16s, transform .16s; }
+    button:hover { background: #922412; transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    #avanzar { margin-left: auto; }
+    button.secondary { background: transparent; color: var(--ink); border-color: #c6a699; }
+    button.secondary:hover { background: #fff2e9; }
+    pre { margin: 0; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--cream); border-radius: .85rem; }
+    @keyframes stamp-in {
+      from { opacity: 0; transform: translateY(-40%) rotate(3deg) scale(.88); }
+      to { opacity: 1; transform: translateY(-50%) rotate(13deg) scale(1); }
+    }
+    @keyframes section-in { from { opacity: 0; transform: translateY(.45rem); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 53rem) { .intro { max-width: min(28rem, calc(100% - 8rem)); } .hero-mark { right: 1.3rem; transform: translateY(-50%) rotate(13deg) scale(.72); animation: none; } }
+    @media (max-width: 37rem) { header { border-radius: 1.5rem; } .hero-mark { display: none; } .intro { max-width: 100%; } .period { grid-template-columns: repeat(2, minmax(0, 1fr)); } .period p { grid-column: 1 / -1; } .grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="hero-copy">
+      <p class="brandline"><span>Dogma Pets</span><span>De La Sierra Vet</span></p>
+      <h1>Cómo venden <em>hoy</em></h1>
+      <p class="intro">Juliana y equipo, les dejo unas preguntas para ver cómo llegan los tutores, qué podemos mover antes de la masterclass del 18 de enero y qué quieren lograr en 2027.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><span class="paw"><span></span><span></span><span></span><span></span><span></span></span></div>
+  </header>
+  <p class="help intro-note">Con los reportes a mano, calculen unos 10–15 minutos. Si usan un estimado, indíquenlo al final. Cuenten una sola vez a la misma persona y compartan cifras agregadas.</p>
+  <noscript><p>Activen JavaScript para completar el formulario y descargar sus respuestas.</p></noscript>
+  <p class="help intro-note" role="status"><strong>Versión de revisión.</strong> El envío en línea se habilitará cuando esté conectado el registro de respuestas.</p>
+  <form id="diagnostico" novalidate>
+    <div class="progress">
+      <div><span id="nombre-paso"></span><small id="contador-paso"></small></div>
+      <div class="track" id="barra" role="progressbar" aria-label="Avance del formulario" aria-valuemin="0" aria-valuenow="0"><span id="avance"></span></div>
+    </div>
+    <section class="step" id="venta" data-step="Oferta"><h2 tabindex="-1">Qué compran los tutores</h2></section>
+    <section class="step" id="atraccion" data-step="Atracción" hidden><h2 tabindex="-1">Cuántos tutores atraen</h2><p class="help">Usen cuentas alcanzadas en noviembre de 2026 según Instagram Insights. Reporten cada perfil por separado.</p></section>
+    <section class="step" id="embudo" data-step="Embudo" hidden><h2 tabindex="-1">Cuántos avanzaron al pago</h2><p class="help">Partan de las personas nuevas que dejaron sus datos o iniciaron conversación en noviembre de 2026. Para los pasos siguientes, cuenten cuántas de esas mismas personas avanzaron hasta el 13 de diciembre.</p></section>
+    <section class="step" id="cifras" data-step="Ventas" hidden><h2 tabindex="-1">¿Cuánto vendieron?</h2><p class="help">Los cuatro cortes cierran el 30 de noviembre de 2026. Usen la fecha de la factura para lo facturado y la fecha del pago para lo cobrado. Reporten en COP o indiquen la moneda al final. También pueden pegar un reporte con los cuatro cortes.</p><div id="periodos"></div></section>
+    <section class="step" id="seguimiento" data-step="Masterclass" hidden><h2 tabindex="-1">Seguimiento y masterclass</h2></section>
+    <section class="step" id="metas" data-step="Metas 2027" hidden>
+      <h2 tabindex="-1">Qué quieren lograr en 2027</h2>
+      <div class="goal">
+        <label for="meta-2027">¿Cuánto esperan facturar entre enero y diciembre de 2027? <small>(opcional)</small></label>
+        <input type="number" id="meta-2027" inputmode="decimal" min="0" step="any" aria-describedby="ayuda-meta">
+        <small id="ayuda-meta">Anoten la meta total en COP. Si todavía la están definiendo, pueden dejar el campo vacío.</small>
+      </div>
+      <details>
+        <summary>Agregar la meta por marca</summary>
+        <p class="help">Si ya proyectan la facturación por marca, compartan las metas sin duplicar ventas.</p>
+        <div class="grid">
+          <label for="meta-dogma">Dogma Pets<input type="number" id="meta-dogma" inputmode="decimal" min="0" step="any"></label>
+          <label for="meta-juliana">De La Sierra Vet<input type="number" id="meta-juliana" inputmode="decimal" min="0" step="any"></label>
+        </div>
+      </details>
+    </section>
+    <section class="step" data-step="Reportes" hidden>
+      <h2 tabindex="-1">Reportes y cifras adicionales</h2>
+      <label for="evidencia">Peguen los enlaces o cifras que ya tengan a mano <small>(opcional)</small></label>
+      <textarea id="evidencia" rows="4" placeholder="Insights, clics, leads y pagos por origen, pasarela, cifras por oferta, Club o uso de IA"></textarea>
+      <p class="help">Si hay compras directas sin contacto previo, incluyan su reporte de checkout por separado. Indiquen si la pasarela cuenta personas o sesiones y si el recaudo ya descuenta devoluciones.</p>
+    </section>
+    <div class="actions">
+      <button type="button" id="retroceder" class="secondary" hidden>Volver</button>
+      <button type="submit" id="avanzar">Continuar <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+  <section id="resumen" hidden>
+    <h2 tabindex="-1">Respuestas para Rich</h2>
+    <p>Descarguen el resumen y compártanlo con Rich por el canal que estén usando.</p>
+    <div class="actions">
+      <button type="button" id="editar" class="secondary">Editar respuestas</button>
+      <button type="button" id="descargar">Descargar respuestas</button>
+    </div>
+    <details><summary>Ver detalle de respuestas</summary><pre id="texto-resumen"></pre></details>
+  </section>
+</main>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const choices = 'ABCD';
+  const questions = [];
+  const periods = [];
+
+  function addQuestion(section, id, label, options, settings = {}) {
+    const question = document.createElement('div');
+    question.className = 'question';
+    const caption = document.createElement('label');
+    caption.htmlFor = id;
+    caption.textContent = label;
+    const select = document.createElement('select');
+    select.id = id;
+    select.required = true;
+    select.add(new Option('Elijan una opción', ''));
+    options.forEach((option, index) => select.add(new Option(`${choices[index]}. ${option}`, choices[index])));
+    select.add(new Option('Sin dato', 'SD'));
+    if (settings.allowNA) select.add(new Option('No aplica', 'NA'));
+    question.append(caption, select);
+
+    const followup = document.createElement('label');
+    followup.className = 'question followup';
+    const field = document.createElement('input');
+    const numeric = Boolean(settings.ranges);
+    field.type = numeric ? 'number' : 'text';
+    if (numeric) {
+      field.min = '0';
+      field.step = '1';
+      field.inputMode = 'numeric';
+    }
+    field.id = `${id}-detalle`;
+    followup.append(settings.followup || 'Cantidad exacta, si la tienen', field);
+    const syncFollowup = () => {
+      const index = select.value ? choices.indexOf(select.value) : -1;
+      const required = select.value === 'D';
+      followup.hidden = index < 0 || (!numeric && !required && !settings.detailForAll);
+      field.disabled = followup.hidden;
+      field.required = required && !followup.hidden;
+      if (numeric && index >= 0) {
+        const [min, max] = settings.ranges[index];
+        field.min = String(min);
+        field.max = max === undefined ? '' : String(max);
+      }
+      if (numeric) followup.firstChild.textContent = required ? 'Cantidad exacta o estimada (indíquenlo al final)' : 'Cantidad exacta, si la tienen';
+    };
+    select.addEventListener('change', syncFollowup);
+    syncFollowup();
+    question.append(followup);
+    if (settings.help) {
+      const help = document.createElement('small');
+      help.textContent = settings.help;
+      question.append(help);
+    }
+    byId(section).append(question);
+    questions.push({ label, select, field });
+  }
+
+  addQuestion('venta', 'oferta', '¿Qué oferta facturó más en noviembre?', ['Consulta virtual', 'Domicilio o procedimientos', 'Dogma Club', 'Otra, empate o sin identificar'], {followup: '¿Cuál es el caso?'});
+  addQuestion('venta', 'ruta', '¿Cómo suele comprar un tutor?', ['Entra al pago en línea por su cuenta', 'Conversa con el equipo y recibe el enlace', 'Usa las dos rutas', 'Otro medio o ruta por definir'], {followup: '¿Cómo compra hoy?'});
+  addQuestion('venta', 'origen', '¿De dónde llegaron más compradores nuevos?', ['Instagram de Juliana', 'Instagram de Dogma', 'Web directa o referidos', 'Colaboraciones, pauta, otro canal o sin atribución'], {followup: 'Indiquen fuente y número de compradores, si lo tienen', detailForAll: true});
+
+  const reach = {ranges: [[0, 10000], [10001, 50000], [50001, 150000], [150001]]};
+  const reachLabels = ['0–10.000', '10.001–50.000', '50.001–150.000', 'Más de 150.000'];
+  addQuestion('atraccion', 'alcance-juliana', 'Cuentas alcanzadas por De La Sierra Vet', reachLabels, reach);
+  addQuestion('atraccion', 'alcance-dogma', 'Cuentas alcanzadas por Dogma Pets', reachLabels, reach);
+
+  addQuestion('embudo', 'leads', 'Tutores nuevos identificados en noviembre', ['0–25', '26–100', '101–300', 'Más de 300'], {ranges: [[0,25],[26,100],[101,300],[301]]});
+  const stages = [[0, 5], [6, 10], [11, 25], [26]];
+  const stageLabels = ['0–5', '6–10', '11–25', 'Más de 25'];
+  addQuestion('embudo', 'conversaciones', 'Tutores que iniciaron una conversación que requería respuesta', stageLabels, {ranges: stages, allowNA: true});
+  addQuestion('embudo', 'asistidos', 'Tutores respondidos por WhatsApp o DM', stageLabels, {ranges: stages, allowNA: true});
+  addQuestion('embudo', 'invitacion', 'Tutores que recibieron una invitación a pagar', stageLabels, {ranges: stages, allowNA: true});
+  addQuestion('embudo', 'checkout', 'Tutores que abrieron el checkout', stageLabels, {ranges: stages, allowNA: true, help: 'Usen aperturas registradas por la pasarela o la analítica.'});
+  addQuestion('embudo', 'pago', 'Tutores con un primer pago confirmado en cualquier medio', stageLabels, {ranges: stages});
+  addQuestion('embudo', 'pago-checkout', 'Tutores que pagaron después de abrir ese checkout', stageLabels, {ranges: stages, allowNA: true});
+
+  [
+    '2026 acumulado · enero a noviembre',
+    'Últimos 6 meses · junio a noviembre',
+    'Últimos 3 meses · septiembre a noviembre',
+    'Último mes · noviembre',
+  ].forEach((period) => {
+    const group = document.createElement('div');
+    group.className = 'period';
+    const name = document.createElement('p');
+    const [title, dates] = period.split(' · ');
+    const dateLabel = document.createElement('small');
+    dateLabel.textContent = dates;
+    name.append(title, dateLabel);
+    group.append(name);
+    const fields = ['Facturado', 'Cobrado'].map((title) => {
+      const label = document.createElement('label');
+      const field = document.createElement('input');
+      field.type = 'number';
+      field.step = 'any';
+      field.inputMode = 'decimal';
+      field.setAttribute('aria-label', `${title}, ${period}`);
+      label.append(title, field);
+      group.append(label);
+      return field;
+    });
+    byId('periodos').append(group);
+    periods.push({ period, fields });
+  });
+
+  addQuestion('seguimiento', 'tiempo', '¿Cuánto tarda la primera respuesta comercial habitualmente?', ['Hasta 5 minutos', 'Más de 5 y hasta 30 minutos', 'Más de 30 minutos y hasta 2 horas', 'Más de 2 horas'], {allowNA: true, followup: '¿Cuánto tardan aproximadamente?'});
+  addQuestion('seguimiento', 'pendientes', 'Cuando el pago queda pendiente, ¿cómo hacen el seguimiento?', ['Hay responsable, fecha y registro', 'Hay responsable y se coordinan por chat', 'Depende de quién atiende y cuándo lo recuerda', 'Funciona de otra manera o está por definir'], {followup: '¿Qué ocurre hoy?'});
+  addQuestion('seguimiento', 'masterclass', '¿Qué quieren que haga el tutor al terminar la masterclass?', ['Comprar una formación', 'Entrar a Dogma Club', 'Comprar o reservar atención', 'Lista de espera, otra acción o por definir'], {detailForAll: true, followup: 'Indiquen la acción si marcaron D. Agreguen precio y meta si ya los tienen.'});
+
+  addQuestion('metas', 'proyeccion-dogma', '¿Qué esperan que impulse más las ventas de Dogma Pets en 2027?', ['Dogma Club', 'Consultas y servicios veterinarios', 'Productos nuevos o alianzas', 'Otra prioridad o por definir'], {followup: '¿Cuál es la prioridad?'});
+  addQuestion('metas', 'proyeccion-juliana', '¿Qué papel quieren que tenga De La Sierra Vet en 2027?', ['Atraer tutores a Dogma', 'Vender su propia formación o productos', 'Hacer ambas cosas', 'Otro papel o por definir'], {followup: '¿Qué papel tienen en mente?'});
+
+  const form = byId('diagnostico');
+  const steps = Array.from(form.querySelectorAll('[data-step]'));
+  const summary = byId('resumen');
+  let currentStep = 0;
+
+  function showStep(index, moveFocus = true) {
+    currentStep = index;
+    const step = steps[index];
+    steps.forEach((item) => { item.hidden = item !== step; });
+    byId('nombre-paso').textContent = step.dataset.step;
+    byId('contador-paso').textContent = `Paso ${index + 1} de ${steps.length}`;
+    byId('barra').setAttribute('aria-valuemax', String(steps.length));
+    byId('barra').setAttribute('aria-valuenow', String(index + 1));
+    byId('avance').style.width = `${(index + 1) / steps.length * 100}%`;
+    byId('retroceder').hidden = index === 0;
+    byId('avanzar').textContent = index === steps.length - 1 ? 'Ver mis respuestas' : 'Continuar →';
+    if (moveFocus) step.querySelector('h2').focus();
+  }
+
+  function showSummary() {
+    const answers = questions.map(({label, select, field}) => {
+      const detail = field.disabled ? '' : field.value.trim();
+      return `${label}\n${select.selectedOptions[0].text}${detail ? ` | ${detail}` : ''}`;
+    });
+    const amounts = periods.map(({period, fields: [billed, paid]}) =>
+      `${period} | Facturado: ${billed.value || 'Sin dato'} | Cobrado: ${paid.value || 'Sin dato'}`);
+    const targets = [
+      ['Meta de facturación 2027', 'meta-2027'],
+      ['Dogma Pets', 'meta-dogma'],
+      ['De La Sierra Vet', 'meta-juliana'],
+    ].map(([label, id]) => `${label}: ${byId(id).value || 'Sin dato'}`);
+    const evidence = byId('evidencia').value.trim();
+    byId('texto-resumen').textContent = [
+      'Dogma Pets y De La Sierra Vet',
+      ...answers,
+      `Facturación y recaudo al 30 de noviembre de 2026\n${amounts.join('\n')}`,
+      `Metas de facturación 2027\n${targets.join('\n')}`,
+      ...(evidence ? [`Reportes y cifras adicionales\n${evidence}`] : []),
+    ].join('\n\n');
+    form.hidden = true;
+    summary.hidden = false;
+    summary.querySelector('h2').focus();
+  }
+
+  showStep(0, false);
+  byId('retroceder').addEventListener('click', () => showStep(currentStep - 1));
+  byId('editar').addEventListener('click', () => {
+    summary.hidden = true;
+    form.hidden = false;
+    showStep(currentStep);
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const invalid = steps[currentStep].querySelector(':invalid');
+    if (invalid) {
+      const disclosure = invalid.closest('details');
+      if (disclosure) disclosure.open = true;
+      invalid.reportValidity();
+      return;
+    }
+    if (currentStep < steps.length - 1) showStep(currentStep + 1);
+    else showSummary();
+  });
+
+  byId('descargar').addEventListener('click', () => {
+    const file = new Blob([byId('texto-resumen').textContent], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Respuestas de diagnóstico Dogma Pets.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>
+</body>
+</html>
