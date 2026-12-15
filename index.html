@@ -144,52 +144,68 @@
     <div class="hero-copy">
       <p class="brandline"><span>Dogma Pets</span><span>De La Sierra Vet</span></p>
       <h1>Cómo venden <em>hoy</em></h1>
-      <p class="intro">Juliana y equipo, les dejo unas preguntas para ver cómo llegan los tutores, qué podemos mover antes de la masterclass del 18 de enero y qué quieren lograr en 2027.</p>
+      <p class="intro">Gabriel y Juliana, cuéntenme cómo venden hoy y qué quieren hacer crecer. Con eso podemos usar la primera mentoría para trabajar sobre casos reales y preparar la masterclass del 18 de enero.</p>
     </div>
     <div class="hero-mark" aria-hidden="true"><span class="paw"><span></span><span></span><span></span><span></span><span></span></span></div>
   </header>
-  <p class="help intro-note">Con los reportes a mano, calculen unos 10–15 minutos. Si usan un estimado, indíquenlo al final. Cuenten una sola vez a la misma persona y compartan cifras agregadas.</p>
+  <p class="help intro-note">Completen lo que tengan a mano. Pueden dejar en blanco las cifras que todavía no tienen.</p>
   <noscript><p>Activen JavaScript para completar el formulario y descargar sus respuestas.</p></noscript>
   <form id="diagnostico" data-collector="https://script.google.com/macros/s/AKfycbzSQ3n3MjE9at2ydY-URSl-HNr_Go7tzx8GlfKt518fw8OFlQOojDhI6ZBbCMR4Yik2Rw/exec" novalidate>
     <div class="progress">
       <div><span id="nombre-paso"></span><small id="contador-paso"></small></div>
       <div class="track" id="barra" role="progressbar" aria-label="Avance del formulario" aria-valuemin="0" aria-valuenow="0"><span id="avance"></span></div>
     </div>
-    <section class="step" id="venta" data-step="Oferta"><h2 tabindex="-1">Qué compran los tutores</h2></section>
-    <section class="step" id="atraccion" data-step="Atracción" hidden><h2 tabindex="-1">Cuántos tutores atraen</h2><p class="help">Usen cuentas alcanzadas en noviembre de 2026 según Instagram Insights, una cifra por perfil. Escriban 0 si el dato es cero y dejen el campo vacío si no lo tienen.</p></section>
-    <section class="step" id="embudo" data-step="Embudo" hidden><h2 tabindex="-1">Cuántos avanzaron al pago</h2><p class="help">Cuenten las personas nuevas que dejaron sus datos o iniciaron conversación en noviembre. En los pasos siguientes, indiquen cuántas de esas mismas personas avanzaron hasta el 13 de diciembre. Si un paso no aplica, pueden anotarlo al final.</p></section>
+    <section class="step" data-step="Cómo venden">
+      <h2 tabindex="-1">Cómo compran los tutores</h2>
+      <div id="venta"></div>
+      <details>
+        <summary>Agregar alcance de Instagram · opcional</summary>
+        <p class="help">Si tienen Insights a mano, escriban las cuentas alcanzadas por perfil en noviembre.</p>
+        <div id="atraccion"></div>
+      </details>
+    </section>
+    <section class="step" data-step="Del contacto al pago" hidden>
+      <h2 tabindex="-1">Del contacto al pago</h2>
+      <p class="help">Cuenten a los tutores nuevos de noviembre una sola vez y sigan a esas mismas personas hasta el 13 de diciembre.</p>
+      <div id="embudo"></div>
+      <details>
+        <summary>Contar dos casos para la mentoría · opcional</summary>
+        <label for="casos">Si los tienen a mano, cuéntenme en una línea qué ayudó a cerrar una compra y en qué paso se frenó otra.</label>
+        <textarea id="casos" rows="3" maxlength="650" placeholder="Compra que cerró…&#10;Compra que quedó pendiente…"></textarea>
+        <small>Describan los casos sin nombres ni datos de contacto.</small>
+      </details>
+    </section>
     <section class="step" id="cifras" data-step="Ventas" hidden>
       <h2 tabindex="-1">¿Cuánto vendieron?</h2>
-      <p class="help" id="ayuda-cifras">Escriban los montos en millones de pesos colombianos. Por ejemplo, <strong>12,5</strong> equivale a <strong>COP 12.500.000</strong> y <strong>0,8</strong> a <strong>COP 800.000</strong>.</p>
-      <p class="help">Los cuatro cortes cierran el 30 de noviembre de 2026. Usen la fecha de la factura para lo facturado y la fecha del pago para lo cobrado. Si sus reportes están en otra moneda, pueden pegar las cifras con la moneda al final.</p>
+      <p class="help" id="ayuda-cifras">Escriban los montos en millones de COP. Por ejemplo, <strong>12,5</strong> equivale a <strong>COP 12.500.000</strong>. Los cuatro cortes cierran el 30 de noviembre de 2026.</p>
       <div id="periodos"></div>
     </section>
-    <section class="step" id="seguimiento" data-step="Masterclass" hidden><h2 tabindex="-1">Seguimiento y masterclass</h2></section>
-    <section class="step" id="metas" data-step="Metas 2027" hidden>
-      <h2 tabindex="-1">Qué quieren lograr en 2027</h2>
+    <section class="step" data-step="Metas 2027" hidden>
+      <h2 tabindex="-1">Metas y equipo para 2027</h2>
       <div class="goal">
         <label for="meta-2027">¿Cuánto esperan facturar entre enero y diciembre de 2027? <small>(opcional)</small></label>
         <input id="meta-2027" aria-describedby="ayuda-meta">
         <small id="ayuda-meta">Escriban la meta en millones de COP. Por ejemplo, 120 equivale a COP 120.000.000.</small>
       </div>
+      <div id="equipo"></div>
       <details>
-        <summary>Agregar la meta por marca</summary>
-        <p class="help">Si ya proyectan la facturación por marca, compartan las metas sin duplicar ventas.</p>
+        <summary>Agregar la proyección por marca · opcional</summary>
+        <p class="help">Si ya tienen una meta por marca, escríbanla en millones de COP.</p>
         <div class="grid">
           <label for="meta-dogma">Dogma Pets<input id="meta-dogma" aria-describedby="ayuda-meta"></label>
           <label for="meta-juliana">De La Sierra Vet<input id="meta-juliana" aria-describedby="ayuda-meta"></label>
         </div>
+        <div id="metas"></div>
       </details>
     </section>
-    <section class="step" id="equipo" data-step="Equipo e IA" hidden>
-      <h2 tabindex="-1">Equipo actual y proyección para 2027</h2>
-      <p class="help">Cuenten a los empleados directos de las dos marcas sin duplicar personas. Si todavía están definiendo alguna cifra, pueden dejarla vacía.</p>
-    </section>
-    <section class="step" data-step="Reportes" hidden>
-      <h2 tabindex="-1">Reportes y cifras adicionales</h2>
-      <label for="evidencia">Peguen los enlaces o cifras que ya tengan a mano <small>(opcional)</small></label>
-      <textarea id="evidencia" rows="4" maxlength="3000" placeholder="Insights, clics, leads y pagos por origen, pasarela, cifras por oferta, Club o uso de IA"></textarea>
-      <p class="help">Si hay compras directas sin contacto previo, incluyan su reporte de checkout por separado. Indiquen si la pasarela cuenta personas o sesiones y si el recaudo ya descuenta devoluciones.</p>
+    <section class="step" data-step="Masterclass" hidden>
+      <h2 tabindex="-1">Masterclass del 18 de enero</h2>
+      <div id="seguimiento"></div>
+      <details>
+        <summary>Compartir un reporte o comentario · opcional</summary>
+        <label for="evidencia">Compartan un enlace a un reporte existente o aclaren algún dato.</label>
+        <textarea id="evidencia" rows="3" maxlength="3000" placeholder="Por ejemplo, si un monto está en otra moneda o es estimado"></textarea>
+      </details>
     </section>
     <div class="actions">
       <button type="button" id="retroceder" class="secondary" hidden>Volver</button>
@@ -223,37 +239,37 @@
     caption.textContent = label;
     const select = document.createElement('select');
     select.id = id;
-    select.required = true;
+    select.required = !settings.optional;
     select.add(new Option('Elijan una opción', ''));
     options.forEach((option, index) => select.add(new Option(`${choices[index]}. ${option}`, choices[index])));
     select.add(new Option('Sin dato', 'SD'));
     question.append(caption, select);
 
-    const followup = document.createElement('label');
-    followup.className = 'question followup';
-    const field = document.createElement('input');
-    field.type = 'text';
-    field.maxLength = 350;
-    field.id = `${id}-detalle`;
-    followup.append(settings.followup, field);
-    const syncFollowup = () => {
-      const hasChoice = select.value !== '' && select.value !== 'SD';
-      const other = select.value === 'D';
-      followup.hidden = !hasChoice || (!other && !settings.detailForAll);
-      field.disabled = followup.hidden;
-      field.required = other && settings.requireDetailForD !== false && !followup.hidden;
-    };
-    select.addEventListener('change', syncFollowup);
-    syncFollowup();
-    question.append(followup);
+    let detail;
+    if (settings.followup) {
+      const followup = document.createElement('label');
+      followup.className = 'question followup';
+      detail = document.createElement('input');
+      detail.maxLength = 350;
+      detail.id = `${id}-detalle`;
+      followup.append(settings.followup, detail);
+      const syncFollowup = () => {
+        followup.hidden = select.value === '' || select.value === 'SD';
+        detail.disabled = followup.hidden;
+      };
+      select.addEventListener('change', syncFollowup);
+      syncFollowup();
+      question.append(followup);
+    }
     byId(section).append(question);
     questions.push({ label, answer: () => {
-      const detail = field.disabled ? '' : field.value.trim();
-      return select.selectedOptions[0].text + (detail ? ` | ${detail}` : '');
+      const choice = select.value ? select.selectedOptions[0].text : 'Sin dato';
+      const note = detail && !detail.disabled ? detail.value.trim() : '';
+      return note ? `${choice} | ${note}` : choice;
     } });
   }
 
-  function addCount(section, id, label, example, note) {
+  function addCount(section, id, label, example) {
     const question = document.createElement('div');
     question.className = 'question';
     const caption = document.createElement('label');
@@ -267,13 +283,6 @@
     field.title = 'Escriban un número entero sin puntos ni comas.';
     field.placeholder = `Ej. ${example}`;
     question.append(caption, field);
-    if (note) {
-      const help = document.createElement('small');
-      help.id = `${id}-ayuda`;
-      help.textContent = note;
-      field.setAttribute('aria-describedby', help.id);
-      question.append(help);
-    }
     byId(section).append(question);
     questions.push({ label, answer: () => field.value === '' ? 'Sin dato' : numberFormat.format(Number(field.value)) });
   }
@@ -303,19 +312,16 @@
     return pesos === null ? 'Sin dato' : `COP ${numberFormat.format(pesos)}`;
   }
 
-  addQuestion('venta', 'oferta', '¿Qué oferta facturó más en noviembre?', ['Consulta virtual', 'Domicilio o procedimientos', 'Dogma Club', 'Otra, empate o sin identificar'], {followup: '¿Cuál es el caso?'});
-  addQuestion('venta', 'ruta', '¿Cómo suele comprar un tutor?', ['Entra al pago en línea por su cuenta', 'Conversa con el equipo y recibe el enlace', 'Usa las dos rutas', 'Otro medio o ruta por definir'], {followup: '¿Cómo compra hoy?'});
-  addQuestion('venta', 'origen', '¿De dónde llegaron más compradores nuevos?', ['Instagram de Juliana', 'Instagram de Dogma', 'Web directa o referidos', 'Colaboraciones, pauta, otro canal o sin atribución'], {followup: 'Indiquen fuente y número de compradores, si lo tienen', detailForAll: true});
+  addQuestion('venta', 'oferta', '¿Qué oferta facturó más en noviembre?', ['Consulta virtual', 'Domicilio o procedimientos', 'Dogma Club', 'Otra o empate']);
+  addQuestion('venta', 'ruta', '¿Cómo suele comprar un tutor?', ['Entra al pago en línea por su cuenta', 'Conversa con el equipo y recibe el enlace', 'Usa las dos rutas', 'Otro medio']);
+  addQuestion('venta', 'origen', '¿De dónde llegaron más compradores nuevos?', ['Instagram de Juliana', 'Instagram de Dogma', 'Web directa o referidos', 'Otro canal']);
 
   addCount('atraccion', 'alcance-juliana', 'Cuentas alcanzadas por De La Sierra Vet', '15000');
   addCount('atraccion', 'alcance-dogma', 'Cuentas alcanzadas por Dogma Pets', '5000');
 
   addCount('embudo', 'leads', 'Tutores nuevos identificados en noviembre', '100');
-  addCount('embudo', 'conversaciones', 'Tutores que iniciaron una conversación que requería respuesta', '60');
-  addCount('embudo', 'asistidos', 'Tutores respondidos por WhatsApp o DM', '50');
-  addCount('embudo', 'invitacion', 'Tutores que recibieron una invitación a pagar', '35');
-  addCount('embudo', 'checkout', 'Tutores que abrieron el checkout', '30', 'Usen aperturas registradas por la pasarela o la analítica.');
-  addCount('embudo', 'pago', 'Tutores con un primer pago confirmado en cualquier medio', '12');
+  addCount('embudo', 'checkout', 'Tutores que abrieron el checkout', '30');
+  addCount('embudo', 'pago', 'Tutores que hicieron su primer pago', '12');
   addCount('embudo', 'pago-checkout', 'Tutores que pagaron después de abrir ese checkout', '9');
 
   [
@@ -346,14 +352,12 @@
     periods.push({ period, fields });
   });
 
-  addCount('seguimiento', 'tiempo', '¿Cuántos minutos tarda habitualmente la primera respuesta comercial?', '15', 'Si tarda 2 horas, escriban 120. Si la venta es directa, dejen este campo vacío.');
-  addQuestion('seguimiento', 'pendientes', 'Cuando el pago queda pendiente, ¿cómo hacen el seguimiento?', ['Hay responsable, fecha y registro', 'Hay responsable y se coordinan por chat', 'Depende de quién atiende y cuándo lo recuerda', 'Funciona de otra manera o está por definir'], {followup: '¿Qué ocurre hoy?'});
-  addQuestion('seguimiento', 'masterclass', '¿Qué quieren que haga el tutor al terminar la masterclass?', ['Comprar una formación', 'Entrar a Dogma Club', 'Comprar o reservar atención', 'Lista de espera, otra acción o por definir'], {detailForAll: true, followup: 'Indiquen la acción si marcaron D. Agreguen precio y meta si ya los tienen.'});
+  addQuestion('seguimiento', 'masterclass', '¿Qué quieren que haga el tutor al terminar la masterclass?', ['Comprar una formación', 'Entrar a Dogma Club', 'Comprar o reservar atención', 'Entrar a una lista de espera u otra acción'], {followup: 'Si ya tienen precio o meta para ese día, agréguenlos aquí.'});
 
-  addQuestion('metas', 'proyeccion-dogma', '¿Qué esperan que impulse más las ventas de Dogma Pets en 2027?', ['Dogma Club', 'Consultas y servicios veterinarios', 'Productos nuevos o alianzas', 'Otra prioridad o por definir'], {followup: '¿Cuál es la prioridad?'});
-  addQuestion('metas', 'proyeccion-juliana', '¿Qué papel quieren que tenga De La Sierra Vet en 2027?', ['Atraer tutores a Dogma', 'Vender su propia formación o productos', 'Hacer ambas cosas', 'Otro papel o por definir'], {followup: '¿Qué papel tienen en mente?'});
+  addQuestion('metas', 'proyeccion-dogma', '¿Qué esperan que impulse más las ventas de Dogma Pets en 2027?', ['Dogma Club', 'Consultas y servicios veterinarios', 'Productos nuevos o alianzas', 'Otra prioridad'], {optional: true});
+  addQuestion('metas', 'proyeccion-juliana', '¿Qué papel quieren que tenga De La Sierra Vet en 2027?', ['Atraer tutores a Dogma', 'Vender su propia formación o productos', 'Hacer ambas cosas', 'Otro papel'], {optional: true});
 
-  addCount('equipo', 'empleados-actuales', '¿Cuántos empleados tienen hoy?', '3');
+  addCount('equipo', 'empleados-actuales', '¿Cuántos empleados directos tienen hoy entre las dos marcas?', '3');
   addCount('equipo', 'empleados-2027', '¿Cuántos empleados esperan tener al cierre de 2027?', '5');
   addCount('equipo', 'empleados-ideal', '¿Cuántos empleados quisieran tener en su equipo ideal?', '6');
   addQuestion('equipo', 'equipo-modelo', '¿Cómo quieren operar con agentes de IA en 2027?', [
@@ -361,7 +365,7 @@
     'Combinar un equipo humano y agentes de IA',
     'Mantener un equipo pequeño y delegar la mayoría de las tareas a agentes de IA',
     'Delegar toda la operación comercial a agentes de IA',
-  ], {detailForAll: true, requireDetailForD: false, followup: 'Si ya lo tienen claro, ¿qué tareas delegarían? Por ejemplo, responder mensajes, agendar o hacer seguimiento.'});
+  ], {optional: true, followup: 'Si ya lo saben, ¿qué tareas comerciales delegarían a agentes de IA?'});
 
   const form = byId('diagnostico');
   const steps = Array.from(form.querySelectorAll('[data-step]'));
@@ -401,12 +405,14 @@
     const amounts = periods.map(({period, fields: [billed, paid]}) =>
       `${period} | Facturado: ${formatAmount(billed)} | Cobrado: ${formatAmount(paid)}`);
     const targets = targetFields.map(([label, id]) => `${label}: ${formatAmount(byId(id))}`);
+    const cases = byId('casos').value.trim();
     const evidence = byId('evidencia').value.trim();
     byId('texto-resumen').textContent = [
       'Dogma Pets y De La Sierra Vet',
       ...answers,
       `Facturación y recaudo al 30 de noviembre de 2026\n${amounts.join('\n')}`,
       `Metas de facturación 2027\n${targets.join('\n')}`,
+      ...(cases ? [`Casos para la primera mentoría\n${cases}`] : []),
       ...(evidence ? [`Reportes y cifras adicionales\n${evidence}`] : []),
     ].join('\n\n');
     form.hidden = true;
